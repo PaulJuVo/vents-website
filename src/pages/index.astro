@@ -13,8 +13,9 @@ const screenshots = [
 <BaseLayout title="vents">
   <section class="hero">
     <div>
-      <Logo />
-      <h1>vents</h1>
+      <h1 class="logo-heading">
+        <Logo />
+      </h1>
       <p class="lede">
         a friends-only event app for iphone. add friends with a personal invite
         link, post small events, and friends join with one tap.
@@ -45,14 +46,27 @@ const screenshots = [
     {
       screenshots.map((shot) => (
         <figure class:list={["shot", "sticker", shot.tilt]}>
-          <div class="placeholder" role="img" aria-label={`placeholder: ${shot.id} missing`}>
-            placeholder
-            <br />
-            {shot.id} missing
-          </div>
+          <img
+            class="shot-placeholder"
+            src="/images/sun-placeholder.webp"
+            alt={`placeholder for ${shot.id}`}
+            width="480"
+            height="433"
+          />
           <figcaption>{shot.id} placeholder</figcaption>
         </figure>
       ))
     }
   </section>
 </BaseLayout>
+
+<style>
+  .logo-heading {
+    margin: 0 0 1rem;
+  }
+
+  .shot-placeholder {
+    width: min(100%, 12rem);
+    margin: 0.5rem auto 0;
+  }
+</style>
