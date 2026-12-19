@@ -1,41 +1,49 @@
 ---
 import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Logo from "../components/Logo.astro";
 
 interface Props {
   title: string;
-  lockViewport?: boolean;
+  description?: string;
+  noindex?: boolean;
+  legal?: boolean;
 }
 
-const { title, lockViewport = false } = Astro.props;
+const {
+  title,
+  description = "vents is a friends-only event app for iphone.",
+  noindex = false,
+  legal = false,
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" class:list={[{ "lock-viewport": lockViewport }]}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#content">skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <Logo compact />
+          <span>vents</span>
+        </a>
+      </div>
+    </header>
+    <main id="content">
+      <div class:list={["wrap", { legal }]}>
+        <slot />
+      </div>
+    </main>
+    <Footer />
   </body>
 </html>
-
-<style is:global>
-  html.lock-viewport,
-  html.lock-viewport body {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  @media (max-width: 800px) {
-    html.lock-viewport,
-    html.lock-viewport body {
-      height: auto;
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-  }
-</style>

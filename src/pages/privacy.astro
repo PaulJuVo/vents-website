@@ -1,42 +1,83 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL } from "../config";
 ---
 
-<BaseLayout title="Privacy Policy · Events">
-  <main class="page">
-    <a class="back" href="/">Events</a>
+<BaseLayout title="Privacy Policy · vents" description="Privacy Policy for vents." legal>
+  <article class="legal">
     <h1>Privacy Policy</h1>
-    <p>This page will hold the Privacy Policy for Events.</p>
-  </main>
+    <p>
+      <span class="todo">TODO:</span> This is a draft. Check every section before
+      publishing, including the legal basis, retention periods, and contact
+      details for privacy requests.
+    </p>
+    <p>Last updated: <span class="todo">TODO: add the date</span></p>
+
+    <h2>Who we are</h2>
+    <p>
+      vents is operated by Paul Vogt, Buschweg 14.
+      <span class="todo">TODO: add postal code, city, and country.</span>
+      Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
+
+    <h2>Data we process</h2>
+    <ul>
+      <li>Apple sign-in: name and email</li>
+      <li>Profile photo</li>
+      <li>Friends</li>
+      <li>Events, including title, place, and time</li>
+      <li>Who joined an event</li>
+      <li>Reports</li>
+      <li>Push tokens</li>
+    </ul>
+    <p>
+      <span class="todo">TODO:</span> Confirm this list is complete, including
+      any device, log, or diagnostic data.
+    </p>
+
+    <h2>Why we process data</h2>
+    <p>
+      We use this data to run the friends-only vents app: sign-in, profiles,
+      friend connections, events, joins, reports, and push notifications.
+    </p>
+    <p>
+      <span class="todo">TODO:</span> Add the GDPR legal bases for each purpose.
+    </p>
+
+    <h2>Providers</h2>
+    <ul>
+      <li>Supabase: database, storage, and login</li>
+      <li>Apple: sign-in and push notifications</li>
+      <li>Expo: push delivery</li>
+      <li>Cloudflare: this website</li>
+    </ul>
+    <p>
+      <span class="todo">TODO:</span> Add each provider’s role, location, and
+      data processing terms. Confirm whether any data leaves the EU/EEA.
+    </p>
+
+    <h2>Account deletion</h2>
+    <p>
+      Deleting your account in the app deletes your data.
+      <span class="todo">TODO: confirm what is deleted, what may remain in backups, and how long backups are kept.</span>
+    </p>
+
+    <h2>Website</h2>
+    <p>
+      This website does not use analytics, tracking, or cookies, and it does not
+      make third-party requests.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      <span class="todo">TODO:</span> Describe access, correction, deletion,
+      restriction, objection, and complaint rights, and name the supervisory
+      authority.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Privacy questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
+  </article>
 </BaseLayout>
-
-<style>
-  .page {
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 3rem 1.5rem 4rem;
-  }
-
-  .back {
-    display: inline-block;
-    margin-bottom: 2rem;
-    text-decoration: none;
-  }
-
-  .back:hover,
-  .back:focus-visible {
-    text-decoration: underline;
-  }
-
-  h1 {
-    margin: 0 0 1rem;
-    font-size: 2.2rem;
-    letter-spacing: -0.03em;
-  }
-
-  p {
-    margin: 0;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-</style>

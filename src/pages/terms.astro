@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL } from "../config";
+---
+
+<BaseLayout title="Terms · vents" description="Terms for vents." legal>
+  <article class="legal">
+    <h1>Terms</h1>
+    <p>
+      <span class="todo">TODO:</span> This is a short draft. Check it before
+      publishing.
+    </p>
+
+    <h2>Rules</h2>
+    <ul>
+      <li>Do not post abusive or illegal content.</li>
+      <li>Events can be reported.</li>
+      <li>Content and accounts can be removed.</li>
+    </ul>
+
+    <h2>The app</h2>
+    <p>
+      vents is a friends-only event app for iPhone. The app is not in the App
+      Store yet.
+    </p>
+
+    <h2>Open points</h2>
+    <ul>
+      <li><span class="todo">TODO:</span> Minimum age for using vents.</li>
+      <li><span class="todo">TODO:</span> Who may use invite links.</li>
+      <li><span class="todo">TODO:</span> What happens after a report.</li>
+      <li><span class="todo">TODO:</span> When an account can be removed.</li>
+      <li><span class="todo">TODO:</span> Governing law and contact for legal notices.</li>
+    </ul>
+
+    <p>
+      Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
+  </article>
+</BaseLayout>

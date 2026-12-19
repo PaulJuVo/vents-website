@@ -1,6 +1,6 @@
-# vents-website
+# vents website
 
-Static landing page for Events, built with Astro.
+Static Astro site for the vents iPhone app. Built for Cloudflare Workers with static assets.
 
 ## Commands
 
@@ -8,13 +8,15 @@ Static landing page for Events, built with Astro.
 npm install
 npm run dev
 npm run build
-npm run preview
+npx wrangler dev
 ```
 
-The production build is written to `dist/`. Hosting on Cloudflare Workers can be added later.
+`wrangler dev` serves `dist/`. Do not deploy or change DNS without asking.
 
-## Pages
+## App Store link
 
-- `/` — landing page
-- `/privacy` — Privacy Policy
-- unknown routes — custom 404
+Set `APP_STORE_URL` in `src/config.ts`. While it is empty, the homepage shows “coming soon to the app store”. When a URL is set, the official App Store badge is shown.
+
+## Invite links
+
+`/i/<code>` is rewritten to the invite page. The browser address stays `/i/<code>`.

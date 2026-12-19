@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { CONTACT_EMAIL } from "../config";
+---
+
+<BaseLayout title="support · vents" description="support for the vents app.">
+  <article class="legal">
+    <h1>support</h1>
+    <p>
+      email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> if you need
+      help with vents.
+    </p>
+
+    <h2>how to delete my account</h2>
+    <p>
+      delete your account in the vents app. deleting the account deletes your
+      data.
+    </p>
+    <p>
+      <span class="todo">TODO:</span> add the exact in-app steps for account
+      deletion.
+    </p>
+
+    <h2>remove a friend</h2>
+    <p>
+      <span class="todo">TODO:</span> add the exact in-app steps for removing a
+      friend. until then, email {CONTACT_EMAIL}.
+    </p>
+
+    <h2>report an event</h2>
+    <p>
+      events can be reported. <span class="todo">TODO:</span> add the exact
+      in-app steps for reporting an event. until then, email {CONTACT_EMAIL} with
+      the event title and what happened.
+    </p>
+  </article>
+</BaseLayout>
