@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Logo from "../components/Logo.astro";
+---
+
+<BaseLayout
+  title="you're invited · vents"
+  description="you're invited to vents."
+  noindex
+>
+  <section class="sticker tilt-left invite">
+    <Logo />
+    <h1>you're invited</h1>
+    <p>get vents from the app store, then tap the invite link again.</p>
+  </section>
+  <p class="open-wrap">
+    <a id="open-vents" class="pill" href="#" hidden>open vents</a>
+  </p>
+  <script is:inline>
+    const match = location.pathname.match(/^\/i\/([\w-]{1,64})\/?$/);
+    if (match) {
+      const button = document.getElementById("open-vents");
+      if (button) {
+        button.setAttribute("href", "vents://i/" + match[1]);
+        button.hidden = false;
+      }
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .invite {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 36rem;
+  }
+
+  .invite p {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .open-wrap {
+    margin: 1.25rem 0 0;
+  }
+</style>

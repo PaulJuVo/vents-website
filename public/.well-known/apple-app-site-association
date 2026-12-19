@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6K7KDX95GK.xyz.paulvogt.vents"],
+        "components": [{ "/": "/i/*", "comment": "invite links" }]
+      }
+    ]
+  }
+}

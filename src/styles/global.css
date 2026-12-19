@@ -1,9 +1,29 @@
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-ext.woff2") format("woff2");
+}
+
 :root {
-  --bg: hsl(0, 0%, 90%);
-  --fg: hsl(0, 0%, 10%);
-  --muted: hsl(0, 0%, 32%);
-  --bezel: hsl(0, 0%, 12%);
-  --screen: hsl(0, 0%, 96%);
+  --sky: #1e9bd7;
+  --blue: #2c5ed2;
+  --orange: #e8653a;
+  --ink: #2b2b2b;
+  --sun: #f7d764;
+  --pink: #ff8fb1;
+  --card: #e9f0fa;
+  --white: #ffffff;
+  --space: 1.25rem;
 }
 
 *,
@@ -12,24 +32,250 @@
   box-sizing: border-box;
 }
 
-html,
+html {
+  background: var(--sky);
+}
+
 body {
   margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-
-body {
-  position: relative;
-}
-
-a {
-  color: inherit;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 img {
   display: block;
   max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--blue);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.wrap {
+  width: min(68rem, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.site-header,
+.site-footer {
+  padding: 1rem 0;
+}
+
+.site-footer {
+  margin-top: auto;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+}
+
+.site-footer a,
+.brand {
+  color: var(--white);
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.brand:hover {
+  text-decoration: underline;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+main {
+  flex: 1;
+  padding: 0.5rem 0 2.5rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.75rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 10vw, 4.6rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+p,
+li {
+  font-weight: 700;
+}
+
+.sticker {
+  background: var(--white);
+  border-radius: 1.6rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 0 rgba(43, 43, 43, 0.08);
+}
+
+.tilt-left {
+  transform: rotate(-1.5deg);
+}
+
+.tilt-right {
+  transform: rotate(1.5deg);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--blue);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.pill[hidden] {
+  display: none;
+}
+
+.legal {
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 1.6rem;
+  padding: 1.4rem 1.2rem 1.8rem;
+}
+
+.legal h1,
+.legal h2,
+.legal h3,
+.legal p,
+.legal li {
+  text-transform: none;
+}
+
+.legal a {
+  color: var(--blue);
+}
+
+.todo {
+  background: var(--sun);
+  padding: 0.05em 0.3em;
+  border-radius: 0.3em;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 8rem;
+  padding: 1rem;
+  border: 3px dashed var(--orange);
+  border-radius: 1.4rem;
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+  font-weight: 900;
+}
+
+.shots {
+  display: grid;
+  gap: 1rem;
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot figcaption {
+  margin-top: 0.5rem;
+  color: var(--white);
+  font-weight: 900;
+  text-align: center;
+}
+
+.hero {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.lede {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--white);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.store {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.badge {
+  display: inline-block;
+  line-height: 0;
+}
+
+.badge img {
+  height: 40px;
+  width: auto;
+}
+
+@media (min-width: 760px) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+
+  .shots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .legal {
+    padding: 2rem;
+  }
 }
