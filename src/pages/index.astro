@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Phone from "../components/Phone.astro";
+---
+
+<BaseLayout title="Events" lockViewport>
+  <a class="privacy" href="/privacy">Privacy Policy</a>
+
+  <main class="stage">
+    <header class="intro">
+      <h1>Events</h1>
+      <p class="cta">Have fun, outside, offline.</p>
+    </header>
+
+    <section class="phones" aria-label="App preview">
+      <!-- Placeholder images. Swap these for looping videos later. -->
+      <Phone src="/screens/left.svg" alt="Events app preview, left screen" size="side" />
+      <Phone src="/screens/center.svg" alt="Events app preview, center screen" size="center" />
+      <Phone src="/screens/right.svg" alt="Events app preview, right screen" size="side" />
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .privacy {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    z-index: 2;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .privacy:hover,
+  .privacy:focus-visible {
+    text-decoration: underline;
+  }
+
+  .stage {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4.5rem 1.5rem 1.5rem;
+    overflow: hidden;
+  }
+
+  .intro {
+    text-align: center;
+    flex: 0 0 auto;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .cta {
+    margin: 0.7rem 0 0;
+    font-size: clamp(1.05rem, 2vw, 1.4rem);
+    color: var(--muted);
+  }
+
+  .phones {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 2.4vw, 2rem);
+    padding-top: 1.25rem;
+  }
+
+  @media (max-width: 800px) {
+    .privacy {
+      position: static;
+      display: block;
+      text-align: right;
+      padding: 1.1rem 1.25rem 0;
+    }
+
+    .stage {
+      height: auto;
+      min-height: calc(100dvh - 3rem);
+      overflow: visible;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .phones {
+      flex-direction: column;
+      align-items: center;
+      padding-top: 2rem;
+      gap: 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+:root {
+  --bg: hsl(0, 0%, 90%);
+  --fg: hsl(0, 0%, 10%);
+  --muted: hsl(0, 0%, 32%);
+  --bezel: hsl(0, 0%, 12%);
+  --screen: hsl(0, 0%, 96%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+  position: relative;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}

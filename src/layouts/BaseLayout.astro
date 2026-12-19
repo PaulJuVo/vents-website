@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  lockViewport?: boolean;
+}
+
+const { title, lockViewport = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class:list={[{ "lock-viewport": lockViewport }]}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  html.lock-viewport,
+  html.lock-viewport body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  @media (max-width: 800px) {
+    html.lock-viewport,
+    html.lock-viewport body {
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
+</style>
