@@ -1,26 +1,9 @@
----
-interface Props {
-  compact?: boolean;
-}
-
-const { compact = false } = Astro.props;
----
-
-<img
-  class:list={["logo", { compact }]}
-  src="/images/logo.webp"
-  alt="vents"
-  width="800"
-  height="424"
-/>
+<img class="logo" src="/images/logo.webp" alt="vents" width="800" height="424" />
 
 <style>
   .logo {
-    width: min(100%, 22rem);
+    width: 320px;
     height: auto;
-  }
-
-  .compact {
-    width: 7.5rem;
+    margin: 0 auto;
   }
 </style>

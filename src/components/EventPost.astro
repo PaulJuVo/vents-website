@@ -1,0 +1,323 @@
+---
+import type { Post } from "../data/posts";
+import Icon from "./Icon.astro";
+
+interface Props {
+  post: Post;
+  tilt: string;
+}
+
+const { post, tilt } = Astro.props;
+const picture = post.picture ?? "/images/sun-placeholder.webp";
+---
+
+<article class="post" style={`--tilt: ${tilt}; --fallback: var(--avatar-${post.color})`}>
+  <div class="top">
+    <p class="chip"><span class="avatar"></span>{post.poster}</p>
+    <p class:list={["date", { today: post.day === "today" }]}>
+      {
+        post.day === "today" && (
+          <svg viewBox="0 0 124 36" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path
+              d="M6 17.5C6 9 14 4.5 29 3.5C16 4 5.5 8 2.8 15C-.5 25 6 30.5 24 32.2C52 35 88 34.5 107 31C118 28.5 123 16 122 9.5C119 3.5 90 1.2 62 1.5C42 1.8 24 3 13 7"
+              stroke="var(--scribble)"
+              stroke-width="2"
+              stroke-linecap="round"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+        )
+      }
+      {post.day}
+    </p>
+  </div>
+
+  <div class="flip">
+    <button class="side front" type="button" aria-label={`${post.title}, show details`}>
+      <span class:list={["photo", { placeholder: !post.picture }]}>
+        <img src={picture} alt="" width="480" height="433" draggable="false" />
+      </span>
+      <span class="title">{post.title}</span>
+    </button>
+    <button class="side back" type="button" inert>
+      <span class="mini"><img src={picture} alt="" width="480" height="433" draggable="false" /></span>
+      <span class="when">{post.day} · {post.time}</span>
+      <span class="back-title">{post.title}</span>
+      <span class="info"><span class="info-icon"><Icon name="pin" size={17} /></span>{post.location}</span>
+      <span class="note">{post.note}</span>
+      <span class="visually-hidden">, flip back</span>
+    </button>
+  </div>
+
+  <div class="bottom">
+    <p class="hint to-back">swipe to see the back <Icon name="flipBack" /></p>
+    <p class="hint to-front"><Icon name="flipBack" /> swipe to see the front</p>
+  </div>
+</article>
+
+<style>
+  .post {
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .top,
+  .bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .top {
+    justify-content: space-between;
+    height: 38px;
+    margin-bottom: 12px;
+  }
+
+  .bottom {
+    justify-content: center;
+    height: 50px;
+    margin-top: 20px;
+  }
+
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px 0 3px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    box-shadow: var(--shadow-pill);
+    font-size: 15px;
+    font-weight: 900;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--fallback);
+  }
+
+  .date {
+    position: relative;
+    color: var(--ink-soft);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .today {
+    padding: 7px 13px;
+  }
+
+  .date svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .flip {
+    position: relative;
+    aspect-ratio: 330 / 390;
+    /* horizontal swipes flip the card, vertical ones still scroll the page */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .side {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-radius: var(--radius-frame);
+    background: var(--surface);
+    box-shadow: var(--shadow-photo);
+    text-align: left;
+    backface-visibility: hidden;
+    transition: transform var(--flip) ease-in-out;
+  }
+
+  .front {
+    padding: 10px;
+    transform: perspective(1200px) rotateY(0deg) rotate(var(--tilt));
+  }
+
+  .back {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 24px;
+    transform: perspective(1200px) rotateY(180deg) rotate(1.4deg);
+  }
+
+  .flipped .front {
+    transform: perspective(1200px) rotateY(180deg) rotate(var(--tilt));
+  }
+
+  .flipped .back {
+    transform: perspective(1200px) rotateY(360deg) rotate(1.4deg);
+  }
+
+  .photo {
+    display: block;
+    height: 100%;
+    border-radius: var(--radius-photo);
+    background: var(--canvas);
+    overflow: hidden;
+  }
+
+  .photo img,
+  .mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .placeholder {
+    background: var(--fallback);
+  }
+
+  .placeholder img {
+    padding: 15%;
+    object-fit: contain;
+  }
+
+  .title {
+    position: absolute;
+    left: -16px;
+    bottom: 20px;
+    /* hugs the longest line when the title wraps */
+    width: min-content;
+    max-width: 75%;
+    padding: 10px 16px;
+    border-radius: var(--radius-title);
+    background: var(--surface);
+    box-shadow: var(--shadow-title);
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.8px;
+    transform: rotate(calc(-3deg - var(--tilt)));
+  }
+
+  .mini {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    width: 44px;
+    height: 52px;
+    padding: 3px;
+    border-radius: var(--radius-mini);
+    background: var(--surface);
+    box-shadow: var(--shadow-thumb);
+    transform: rotate(6deg);
+  }
+
+  .mini img {
+    border-radius: 7px;
+    background: var(--fallback);
+  }
+
+  .when {
+    margin-top: 48px;
+    color: var(--label);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .back-title {
+    margin-top: 6px;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 33px;
+    letter-spacing: -0.8px;
+  }
+
+  .info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .info-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--canvas);
+    color: var(--orange);
+  }
+
+  .note {
+    margin-top: 12px;
+    color: var(--body);
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    color: var(--label);
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .to-back :global(svg) {
+    transform: scaleX(-1);
+  }
+
+  .flipped .to-back,
+  .post:not(.flipped) .to-front {
+    display: none;
+  }
+</style>
+
+<script>
+  for (const post of document.querySelectorAll<HTMLElement>(".post")) {
+    const front = post.querySelector<HTMLElement>(".front")!;
+    const back = post.querySelector<HTMLElement>(".back")!;
+    const card = post.querySelector<HTMLElement>(".flip")!;
+
+    const flip = (flipped: boolean) => {
+      post.classList.toggle("flipped", flipped);
+      front.inert = flipped;
+      back.inert = !flipped;
+      (flipped ? back : front).focus({ preventScroll: true });
+    };
+
+    let start: { x: number; y: number } | null = null;
+    let swiped = false;
+
+    card.addEventListener("pointerdown", (event) => {
+      start = { x: event.clientX, y: event.clientY };
+      swiped = false;
+    });
+    card.addEventListener("pointercancel", () => (start = null));
+    window.addEventListener("pointerup", (event) => {
+      if (!start) return;
+      const x = Math.abs(event.clientX - start.x);
+      const y = Math.abs(event.clientY - start.y);
+      start = null;
+      if (x < 40 || x < y) return;
+      swiped = true;
+      flip(!post.classList.contains("flipped"));
+    });
+    // tap, click and keyboard also flip; a mouse swipe ends in a click that must not flip back
+    card.addEventListener("click", (event) => {
+      if (swiped && event.detail > 0) return;
+      flip(!post.classList.contains("flipped"));
+    });
+  }
+</script>

@@ -1,47 +1,79 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Logo from "../components/Logo.astro";
+import { APP_STORE_URL } from "../config";
 ---
 
-<BaseLayout
-  title="you're invited · vents"
-  description="you're invited to vents."
-  noindex
->
-  <section class="sticker tilt-left invite">
+<BaseLayout title="you're invited · vents" description="you're invited to vents." noindex>
+  <section>
     <Logo />
-    <h1>you're invited</h1>
-    <p>get vents from the app store, then tap the invite link again.</p>
-  </section>
-  <p class="open-wrap">
-    <a id="open-vents" class="pill" href="#" hidden>open vents</a>
-  </p>
-  <script is:inline>
-    const match = location.pathname.match(/^\/i\/([\w-]{1,64})\/?$/);
-    if (match) {
-      const button = document.getElementById("open-vents");
-      if (button) {
-        button.setAttribute("href", "vents://i/" + match[1]);
-        button.hidden = false;
+    <div class="popup">
+      <h1>you're invited</h1>
+      <p>
+        {
+          APP_STORE_URL
+            ? "get vents from the app store, then tap the invite link again."
+            : "vents is coming soon to the app store. keep this link and tap it again once you have the app."
+        }
+      </p>
+      {
+        APP_STORE_URL && (
+          <a href={APP_STORE_URL}>
+            <img
+              src="/badges/download-on-the-app-store.svg"
+              alt="Download on the App Store"
+              width="180"
+              height="60"
+            />
+          </a>
+        )
       }
+      <a id="open-vents" class="big-button" href="/" hidden>open vents</a>
+    </div>
+  </section>
+  <script is:inline>
+    // Same rules as vents/src/lib/invite.ts: /i/<code>, with ?e=<event id> for a shared event.
+    const code = location.pathname.match(/^\/i\/([\w-]{1,64})\/?$/)?.[1];
+    if (code) {
+      const event = new URLSearchParams(location.search).get("e") ?? "";
+      const query = /^[0-9a-f-]{36}$/.test(event) ? `?e=${event}` : "";
+      const button = document.getElementById("open-vents");
+      button.href = `vents://i/${code}${query}`;
+      button.hidden = false;
     }
   </script>
 </BaseLayout>
 
 <style>
-  .invite {
+  section {
     display: grid;
-    gap: 1rem;
-    justify-items: start;
-    max-width: 36rem;
+    justify-items: center;
+    gap: 32px;
+    padding: 56px 20px 0;
   }
 
-  .invite p {
-    margin: 0;
-    font-size: 1.15rem;
+  .popup {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 390px;
+    padding: 30px 24px;
+    border-radius: var(--radius-popup);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    text-align: center;
   }
 
-  .open-wrap {
-    margin: 1.25rem 0 0;
+  h1 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    color: var(--body);
+    font-size: 16px;
   }
 </style>

@@ -1,22 +1,23 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CONTACT_EMAIL } from "../config";
+import { CONTACT_EMAIL, OPERATOR } from "../config";
 ---
 
-<BaseLayout title="Imprint · vents" description="Imprint for vents." legal>
-  <article class="legal">
-    <h1>Imprint</h1>
-    <p>Paul Vogt</p>
-    <p>Buschweg 14</p>
-    <p>
-      <span class="todo">TODO:</span> Add postal code, city, and country.
-    </p>
-    <p>
-      Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-    </p>
-    <p>
-      <span class="todo">TODO:</span> Add any other details required for the
-      imprint, such as a VAT ID if applicable.
-    </p>
-  </article>
+<BaseLayout title="Imprint · vents" description="Imprint for vents." heading="imprint">
+  <div class="text">
+    <section class="card">
+      <h2>Who runs vents</h2>
+      <p>
+        {OPERATOR.name}<br />
+        {OPERATOR.street}<br />
+        {OPERATOR.city}<br />
+        {OPERATOR.country}
+      </p>
+      <p>vents is a private project.</p>
+    </section>
+    <section class="card">
+      <h2>Contact</h2>
+      <p>Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    </section>
+  </div>
 </BaseLayout>

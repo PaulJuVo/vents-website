@@ -1,40 +1,89 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CONTACT_EMAIL } from "../config";
+import { CONTACT_EMAIL, OPERATOR } from "../config";
 ---
 
-<BaseLayout title="Terms · vents" description="Terms for vents." legal>
-  <article class="legal">
-    <h1>Terms</h1>
-    <p>
-      <span class="todo">TODO:</span> This is a short draft. Check it before
-      publishing.
-    </p>
+<BaseLayout title="Terms · vents" description="Terms for vents." heading="terms">
+  <div class="text">
+    <section class="card">
+      <h2>The app</h2>
+      <p>
+        vents is a free, friends-only event app for iPhone. It is run by {OPERATOR.name} as a private
+        project. The full address is in the <a href="/imprint">imprint</a>. By creating an account
+        you agree to these terms.
+      </p>
+      <p>Last updated: 20 December 2026</p>
+    </section>
 
-    <h2>Rules</h2>
-    <ul>
-      <li>Do not post abusive or illegal content.</li>
-      <li>Events can be reported.</li>
-      <li>Content and accounts can be removed.</li>
-    </ul>
+    <section class="card">
+      <h2>Who can use vents</h2>
+      <p>You must be at least 16 years old.</p>
+    </section>
 
-    <h2>The app</h2>
-    <p>
-      vents is a friends-only event app for iPhone. The app is not in the App
-      Store yet.
-    </p>
+    <section class="card">
+      <h2>Invite links</h2>
+      <p>
+        Everybody has one personal invite link. Anyone who has the link and is at least 16 can use it
+        to become your friend in vents. You are not asked again, so share it only with people you
+        want as friends. You can remove a friend at any time.
+      </p>
+    </section>
 
-    <h2>Open points</h2>
-    <ul>
-      <li><span class="todo">TODO:</span> Minimum age for using vents.</li>
-      <li><span class="todo">TODO:</span> Who may use invite links.</li>
-      <li><span class="todo">TODO:</span> What happens after a report.</li>
-      <li><span class="todo">TODO:</span> When an account can be removed.</li>
-      <li><span class="todo">TODO:</span> Governing law and contact for legal notices.</li>
-    </ul>
+    <section class="card">
+      <h2>Rules</h2>
+      <p>You are responsible for what you post. Do not use vents for:</p>
+      <ul>
+        <li>illegal or abusive content</li>
+        <li>harassment</li>
+        <li>spam</li>
+        <li>fake accounts</li>
+        <li>pictures or texts you have no right to share</li>
+      </ul>
+      <p>
+        Your pictures and texts stay yours. You allow us to store them and show them to the people
+        who can see your events and profile, only to run vents.
+      </p>
+    </section>
 
-    <p>
-      Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-    </p>
-  </article>
+    <section class="card">
+      <h2>Reports and removal</h2>
+      <p>
+        You can report an event in the app or by <a href={`mailto:${CONTACT_EMAIL}`}>email</a>. We
+        check every report ourselves, not with an automated system. We can remove events or accounts
+        that break these rules or the law.
+      </p>
+      <p>
+        If we remove something of yours, we tell you why if we can reach you. If you think we got it
+        wrong, email us and we look at it again.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Leaving</h2>
+      <p>
+        You can delete your account at any time in the app. The steps are on the
+        <a href="/support">support page</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Availability and events</h2>
+      <p>
+        vents can change, be unavailable or end. Events are organised by the people who post them, not
+        by us.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Law and contact</h2>
+      <p>
+        German law applies. If you are a consumer living in another country, you keep the protection
+        of the mandatory laws there.
+      </p>
+      <p>
+        Questions and legal notices, in English or German:
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </p>
+    </section>
+  </div>
 </BaseLayout>

@@ -1,83 +1,150 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { CONTACT_EMAIL } from "../config";
+import { CONTACT_EMAIL, OPERATOR } from "../config";
 ---
 
-<BaseLayout title="Privacy Policy · vents" description="Privacy Policy for vents." legal>
-  <article class="legal">
-    <h1>Privacy Policy</h1>
-    <p>
-      <span class="todo">TODO:</span> This is a draft. Check every section before
-      publishing, including the legal basis, retention periods, and contact
-      details for privacy requests.
-    </p>
-    <p>Last updated: <span class="todo">TODO: add the date</span></p>
+<BaseLayout title="Privacy Policy · vents" description="Privacy Policy for vents." heading="privacy">
+  <div class="text">
+    <section class="card">
+      <h2>Who we are</h2>
+      <p>
+        {OPERATOR.name}, {OPERATOR.street}, {OPERATOR.city}, {OPERATOR.country}, is responsible for
+        your data in the vents app and on this website. Privacy questions and requests:
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </p>
+      <p>Last updated: 20 December 2026</p>
+    </section>
 
-    <h2>Who we are</h2>
-    <p>
-      vents is operated by Paul Vogt, Buschweg 14.
-      <span class="todo">TODO: add postal code, city, and country.</span>
-      Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-    </p>
+    <section class="card">
+      <h2>Data we process in the app</h2>
+      <ul>
+        <li><strong>Account:</strong> name and email from Apple sign-in (Apple lets you hide your email)</li>
+        <li><strong>Profile:</strong> display name and profile photo</li>
+        <li><strong>Friends:</strong> your friends, friend requests, your invite link, and which invite links you opened</li>
+        <li><strong>Events:</strong> picture, title, description, place, date, time, and who can see them</li>
+        <li><strong>Joins:</strong> which events you joined</li>
+        <li><strong>Reports:</strong> the event, the reason, and who reported it</li>
+        <li><strong>Feedback:</strong> messages you send with “send props” or “request feature”</li>
+        <li><strong>Push:</strong> a push token for your device, if you allow notifications</li>
+        <li><strong>Technical data:</strong> IP address, device and app details, and times of requests and sign-ins, in server logs</li>
+      </ul>
+      <p>
+        The app only gets the photos you take or choose in it. It does not use your location or
+        contacts, and it has no ads, analytics or tracking.
+      </p>
+      <p>
+        You need to provide the account and profile data to use vents. Everything else is up to you.
+      </p>
+    </section>
 
-    <h2>Data we process</h2>
-    <ul>
-      <li>Apple sign-in: name and email</li>
-      <li>Profile photo</li>
-      <li>Friends</li>
-      <li>Events, including title, place, and time</li>
-      <li>Who joined an event</li>
-      <li>Reports</li>
-      <li>Push tokens</li>
-    </ul>
-    <p>
-      <span class="todo">TODO:</span> Confirm this list is complete, including
-      any device, log, or diagnostic data.
-    </p>
+    <section class="card">
+      <h2>Who sees your data in the app</h2>
+      <p>
+        Your friends see your profile and the events you share with them. People who can see an event
+        also see who joined it, even if they are not your friends. Anyone who opens your invite link
+        in the app sees your name and photo.
+      </p>
+    </section>
 
-    <h2>Why we process data</h2>
-    <p>
-      We use this data to run the friends-only vents app: sign-in, profiles,
-      friend connections, events, joins, reports, and push notifications.
-    </p>
-    <p>
-      <span class="todo">TODO:</span> Add the GDPR legal bases for each purpose.
-    </p>
+    <section class="card">
+      <h2>Why we process it</h2>
+      <ul>
+        <li>
+          <strong>To run vents for you:</strong> account, profile, friends, events and joins. Legal
+          basis: our contract with you (Art. 6(1)(b) GDPR).
+        </li>
+        <li>
+          <strong>To send notifications:</strong> push token. Legal basis: your consent (Art. 6(1)(a)
+          GDPR). You can withdraw it at any time in the iPhone settings.
+        </li>
+        <li>
+          <strong>To keep vents safe and working:</strong> reports and technical data. Legal basis:
+          our legitimate interest in a safe and stable app (Art. 6(1)(f) GDPR), and legal obligations
+          where they apply (Art. 6(1)(c) GDPR).
+        </li>
+        <li>
+          <strong>To improve vents:</strong> feedback. Legal basis: our legitimate interest in making
+          the app better (Art. 6(1)(f) GDPR).
+        </li>
+      </ul>
+    </section>
 
-    <h2>Providers</h2>
-    <ul>
-      <li>Supabase: database, storage, and login</li>
-      <li>Apple: sign-in and push notifications</li>
-      <li>Expo: push delivery</li>
-      <li>Cloudflare: this website</li>
-    </ul>
-    <p>
-      <span class="todo">TODO:</span> Add each provider’s role, location, and
-      data processing terms. Confirm whether any data leaves the EU/EEA.
-    </p>
+    <section class="card">
+      <h2>Providers</h2>
+      <ul>
+        <li>
+          <strong>Supabase</strong> (Supabase Pte. Ltd., Singapore): database, storage, login and
+          server functions. The database is in Ireland (EU). Processes data for us.
+        </li>
+        <li>
+          <strong>Expo</strong> (650 Industries, Inc., USA): passes push notifications on to Apple.
+          Processes data for us.
+        </li>
+        <li>
+          <strong>Cloudflare</strong> (Cloudflare, Inc., USA): delivers this website. Processes data
+          for us.
+        </li>
+        <li>
+          <strong>Apple</strong>: sign-in and delivery of push notifications. Apple is responsible for
+          its own processing.
+        </li>
+      </ul>
+      <p>
+        These providers can also process data outside the EU, for example in the USA. This is covered
+        by the EU-U.S. Data Privacy Framework where the provider is certified, and otherwise by the
+        EU standard contractual clauses in their data processing terms. Email us if you want to know
+        more about these safeguards.
+      </p>
+    </section>
 
-    <h2>Account deletion</h2>
-    <p>
-      Deleting your account in the app deletes your data.
-      <span class="todo">TODO: confirm what is deleted, what may remain in backups, and how long backups are kept.</span>
-    </p>
+    <section class="card">
+      <h2>How long we keep it</h2>
+      <p>
+        We keep your data until you delete it or your account. Past events disappear from the feed,
+        but stay stored until you delete them or your account.
+      </p>
+      <p>
+        Deleting your account in the app deletes your login, profile, photo, events and their
+        pictures, friendships, joins, reports, feedback and push tokens right away. If somebody
+        reported one of your events, the reason stays without a link to you or the event.
+      </p>
+      <p>
+        We do not make backups of the database. Server logs at our providers are deleted after a
+        limited time.
+      </p>
+    </section>
 
-    <h2>Website</h2>
-    <p>
-      This website does not use analytics, tracking, or cookies, and it does not
-      make third-party requests.
-    </p>
+    <section class="card">
+      <h2>This website</h2>
+      <p>
+        This website does not use analytics, tracking or cookies, and it does not load anything from
+        other websites. To deliver it, Cloudflare processes your IP address and technical details of
+        the request. Legal basis: our legitimate interest in a safe and working website (Art. 6(1)(f)
+        GDPR). If you email us, we use your email to answer you.
+      </p>
+    </section>
 
-    <h2>Your rights</h2>
-    <p>
-      <span class="todo">TODO:</span> Describe access, correction, deletion,
-      restriction, objection, and complaint rights, and name the supervisory
-      authority.
-    </p>
-
-    <h2>Contact</h2>
-    <p>
-      Privacy questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-    </p>
-  </article>
+    <section class="card">
+      <h2>Your rights</h2>
+      <p>You can ask us at any time to:</p>
+      <ul>
+        <li>give you a copy of your data (access)</li>
+        <li>correct it</li>
+        <li>delete it</li>
+        <li>restrict how we use it</li>
+        <li>hand it over in a common format (portability)</li>
+      </ul>
+      <p>
+        You can <strong>object</strong> to processing that is based on our legitimate interest, and
+        withdraw consent for the future. An email to
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> is enough. We do not make automated
+        decisions about you.
+      </p>
+      <p>
+        You can also complain to a data protection authority. Ours is the Landesbeauftragte für
+        Datenschutz und Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213
+        Düsseldorf, <a href="https://www.ldi.nrw.de">ldi.nrw.de</a>.
+      </p>
+    </section>
+  </div>
 </BaseLayout>

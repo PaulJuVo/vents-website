@@ -3,32 +3,38 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { CONTACT_EMAIL } from "../config";
 ---
 
-<BaseLayout title="support · vents" description="support for the vents app.">
-  <article class="legal">
-    <h1>support</h1>
-    <p>
-      email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> if you need
-      help with vents.
-    </p>
+<BaseLayout title="support · vents" description="support for the vents app." heading="support">
+  <div class="text">
+    <section class="card">
+      <h2>need help?</h2>
+      <p>email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </section>
 
-    <h2>delete your account</h2>
-    <p>
-      open vents, tap your picture in the top right, then settings → delete
-      account → delete. if you signed in with apple, confirm once more. your
-      profile, photo, events and friendships are deleted right away.
-    </p>
+    <section class="card">
+      <h2>report an event</h2>
+      <p>
+        tap the photo of the event to flip it, then <strong>⋯</strong> in the top left →
+        <strong>report event</strong> → pick a reason. we check every report and can remove events
+        or accounts.
+      </p>
+    </section>
 
-    <h2>remove a friend</h2>
-    <p>
-      <span class="todo">TODO:</span> add the exact in-app steps for removing a
-      friend. until then, email {CONTACT_EMAIL}.
-    </p>
+    <section class="card">
+      <h2>remove a friend</h2>
+      <p>
+        tap your picture in the top right, then <strong>friends</strong> → <strong>remove</strong>
+        next to their name → <strong>remove</strong>. you no longer see each other's events, and you
+        both leave the events of the other person you had joined.
+      </p>
+    </section>
 
-    <h2>report an event</h2>
-    <p>
-      events can be reported. <span class="todo">TODO:</span> add the exact
-      in-app steps for reporting an event. until then, email {CONTACT_EMAIL} with
-      the event title and what happened.
-    </p>
-  </article>
+    <section class="card">
+      <h2>delete your account</h2>
+      <p>
+        tap your picture in the top right, then <strong>settings</strong> →
+        <strong>delete account</strong> → <strong>delete</strong>. if you signed in with apple,
+        confirm once more. your profile, photo, events and friendships are deleted right away.
+      </p>
+    </section>
+  </div>
 </BaseLayout>
