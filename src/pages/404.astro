@@ -2,10 +2,31 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="page not found · vents" description="this page does not exist.">
-  <section class="sticker tilt-right">
-    <h1>page not found</h1>
+<BaseLayout title="page not found · vents" description="this page does not exist." heading="page not found">
+  <section>
+    <img src="/images/sun-placeholder.webp" alt="" width="480" height="433" />
     <p>this page does not exist.</p>
-    <a class="pill" href="/">back to vents</a>
+    <a class="big-button" href="/">back to vents</a>
   </section>
 </BaseLayout>
+
+<style>
+  section {
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  img {
+    width: 180px;
+    height: auto;
+    rotate: -4deg;
+  }
+
+  p {
+    font-size: 21px;
+    font-weight: 900;
+  }
+</style>

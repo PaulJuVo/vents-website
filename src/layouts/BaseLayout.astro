@@ -1,20 +1,21 @@
 ---
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
-import Logo from "../components/Logo.astro";
+import Icon from "../components/Icon.astro";
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
-  legal?: boolean;
+  /** Shows the header of the app's sub screens: back button and title pill. */
+  heading?: string;
 }
 
 const {
   title,
   description = "vents is a friends-only event app for iphone.",
   noindex = false,
-  legal = false,
+  heading,
 } = Astro.props;
 ---
 
@@ -23,26 +24,39 @@ const {
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#EDF4FB" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
   </head>
   <body>
-    <a class="skip" href="#content">skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="/">
-          <Logo compact />
-        </a>
-      </div>
-    </header>
-    <main id="content">
-      <div class:list={["wrap", { legal }]}>
-        <slot />
-      </div>
-    </main>
+    <a class="skip pill" href="#content">skip to content</a>
+    {
+      heading && (
+        <header>
+          <a class="circle" href="/" aria-label="back to the start page">
+            <Icon name="back" />
+          </a>
+          <h1 class="pill">{heading}</h1>
+        </header>
+      )
+    }
+    <main id="content"><slot /></main>
     <Footer />
   </body>
 </html>
+
+<style>
+  header {
+    display: grid;
+    grid-template-columns: 46px 1fr 46px;
+    align-items: center;
+    justify-items: center;
+    width: min(720px, 100% - 40px);
+    margin: 0 auto;
+    padding: 30px 0 40px;
+  }
+</style>

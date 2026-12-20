@@ -13,6 +13,17 @@ npx wrangler dev
 
 `wrangler dev` serves `dist/`. Do not deploy or change DNS without asking.
 
+## Design
+
+Same design system as the app, see `DESIGN.md` in the vents project. The tokens are in `src/styles/global.css`.
+
+## Homepage pictures and video
+
+- Example events: `src/data/posts.ts`. Without a `picture` they show the sun.
+- Video: `public/intro.mp4` (H.264, no sound, 540 x 960) with `public/intro-poster.jpg`.
+
+Keep these files in this project. Every image in the app's `vents-bucket` becomes a default picture in the app, and the privacy page says that this website loads nothing from other websites.
+
 ## App Store link
 
 Set `APP_STORE_URL` in `src/config.ts`. While it is empty, the homepage shows “coming soon to the app store”. When a URL is set, the official App Store badge is shown.

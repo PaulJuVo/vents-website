@@ -1,0 +1,90 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<div class="video-post">
+  <div class="frame">
+    <div class="photo">
+    <video
+      src="/intro.mp4"
+      poster="/intro-poster.jpg"
+      width="540"
+      height="960"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      aria-label="friends at their events, filmed for the vents intro"></video>
+    </div>
+  </div>
+  <button class="circle" type="button" aria-label="play video">
+    <span class="play"><Icon name="play" /></span>
+    <span class="pause" hidden><Icon name="pause" stroke={3.4} /></span>
+  </button>
+</div>
+
+<style>
+  .video-post {
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+  }
+
+  /* PhotoCard, but as tall as the video so nothing is cut off */
+  .frame {
+    padding: 10px;
+    border-radius: var(--radius-frame);
+    background: var(--surface);
+    box-shadow: var(--shadow-photo);
+    transform: rotate(1.2deg);
+  }
+
+  .photo {
+    aspect-ratio: 9 / 16;
+    border-radius: var(--radius-photo);
+    background: var(--canvas);
+    overflow: hidden;
+  }
+
+  /* a bit larger than its frame, the file has a black line on its right edge */
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+    transform-origin: left;
+  }
+
+  .circle {
+    position: absolute;
+    right: 26px;
+    bottom: 24px;
+  }
+</style>
+
+<script>
+  const post = document.querySelector<HTMLElement>(".video-post")!;
+  const video = post.querySelector("video")!;
+  const button = post.querySelector("button")!;
+  let stopped = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const play = () => void video.play().catch(() => {});
+  const show = () => {
+    button.setAttribute("aria-label", video.paused ? "play video" : "pause video");
+    post.querySelector<HTMLElement>(".play")!.hidden = !video.paused;
+    post.querySelector<HTMLElement>(".pause")!.hidden = video.paused;
+  };
+  video.addEventListener("play", show);
+  video.addEventListener("pause", show);
+  button.addEventListener("click", () => {
+    stopped = !video.paused;
+    if (stopped) video.pause();
+    else play();
+  });
+
+  // Plays only while it can be seen, unless somebody paused it.
+  new IntersectionObserver(([entry]) => {
+    if (!entry!.isIntersecting) video.pause();
+    else if (!stopped) play();
+  }).observe(video);
+</script>
