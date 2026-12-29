@@ -12,7 +12,7 @@ import { APP_STORE_URL } from "../config";
       <p>
         {
           APP_STORE_URL
-            ? "get vents from the app store, then tap the invite link again."
+            ? "get vents from the app store, then come back and open your invite."
             : "vents is coming soon to the app store. keep this link and tap it again once you have the app."
         }
       </p>
@@ -28,7 +28,9 @@ import { APP_STORE_URL } from "../config";
           </a>
         )
       }
-      <a id="open-vents" class="big-button" href="/" hidden>open vents</a>
+      <p id="open-vents" class="open" hidden>
+        already have vents? <a href="/">open your invite</a>
+      </p>
     </div>
   </section>
   <script is:inline>
@@ -37,9 +39,10 @@ import { APP_STORE_URL } from "../config";
     if (code) {
       const event = new URLSearchParams(location.search).get("e") ?? "";
       const query = /^[0-9a-f-]{36}$/.test(event) ? `?e=${event}` : "";
-      const button = document.getElementById("open-vents");
-      button.href = `vents://i/${code}${query}`;
-      button.hidden = false;
+      // Quiet on purpose: without the app, safari says that this address is invalid.
+      const open = document.getElementById("open-vents");
+      open.querySelector("a").href = `vents://i/${code}${query}`;
+      open.hidden = false;
     }
   </script>
 </BaseLayout>
@@ -75,5 +78,12 @@ import { APP_STORE_URL } from "../config";
   p {
     color: var(--body);
     font-size: 16px;
+  }
+
+  .open a {
+    color: var(--ink);
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 </style>
