@@ -12,7 +12,7 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
         your data in the vents app and on this website. Privacy questions and requests:
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </p>
-      <p>Last updated: 25 December 2026</p>
+      <p>Last updated: 29 December 2026</p>
     </section>
 
     <section class="card">
@@ -23,9 +23,13 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
         <li><strong>Friends:</strong> your friends, friend requests, your invite link, and which invite links you opened</li>
         <li><strong>Events:</strong> picture, title, description, place, date, time, and who can see them</li>
         <li><strong>Joins:</strong> which events you joined</li>
-        <li><strong>Your settings with other people:</strong> your batches, and who you muted or blocked</li>
+        <li>
+          <strong>Chats:</strong> your messages in the chat of an event, when you wrote them, and when
+          you last read a chat
+        </li>
+        <li><strong>Your settings with other people:</strong> your batches, who you muted or blocked, and which chats you muted</li>
         <li><strong>Picture check:</strong> the result for every picture you upload (category, score, time)</li>
-        <li><strong>Reports:</strong> the event or person, the reason, and who reported it</li>
+        <li><strong>Reports:</strong> the event, person or message, the reason, and who reported it</li>
         <li><strong>Decisions:</strong> which pictures we removed or allowed and which accounts we suspended, when and why</li>
         <li><strong>Feedback:</strong> messages you send with “send props” or “request feature”</li>
         <li><strong>Push:</strong> a push token for your device, if you allow notifications</li>
@@ -51,6 +55,31 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
     </section>
 
     <section class="card">
+      <h2>Chats</h2>
+      <p>
+        An event can have a chat. Everybody who joined the event can read and write in it, even if you
+        are not friends, and sees your name and photo next to your messages. People who join later see
+        earlier messages too. If you leave the event, you can no longer read the chat, but your messages
+        stay for the others until the chat is deleted. If you block somebody, you no longer see each
+        other's messages.
+      </p>
+      <p>
+        The chat ends with the day of the event, and we delete its messages the night after. Notifications
+        about new messages contain a name and the title of the event, never the text.
+      </p>
+      <p>
+        Messages are encrypted on their way, but not end-to-end. So we could technically read them. We
+        only do that when a message was reported, or when the law requires it. New messages are compared
+        with a list of blocked words on our server. They are not sent to OpenAI.
+      </p>
+      <p>
+        If somebody reports a message, we save a copy with the text, the time, the event, your name and
+        user ID and the user ID of the person who reported it. We delete this copy after 30 days.
+        For child abuse the next section applies instead.
+      </p>
+    </section>
+
+    <section class="card">
       <h2>How we check pictures</h2>
       <p>
         Every picture you upload is checked automatically before others can see it. For this we send
@@ -70,9 +99,8 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
     <section class="card">
       <h2>Reports of child abuse</h2>
       <p>
-        If somebody reports an event or a profile photo for child abuse, we hide it right away until
-        we have looked at it. We save a separate copy of what is needed to follow up: the report, the
-        text and time of the event, the file name and a digital fingerprint of the picture, name,
+        If somebody reports an event, a profile photo or a chat message for child abuse, we hide it right away until
+        we have looked at it. We save a separate copy of what is needed to follow up: the report, the text and time of the event and of the reported message, the file name and a digital fingerprint of the picture, name,
         user ID, email, Apple ID reference and account dates of the person who posted it, the IP
         address and device of their last session, and name, user ID and email of the person who
         reported it.
@@ -92,7 +120,7 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
       <h2>Usage statistics</h2>
       <p>
         To see whether vents works for people, we save with your user ID when you first added a name,
-        a photo, a friend, an event and a join, and on which days you opened the app. We do not save
+        a photo, a friend, an event and a join, and on which days you opened the app and with which version. We do not save
         what you tap, and we use no analytics service. We look at sums, for example how many people
         come back after a week.
       </p>
@@ -106,7 +134,7 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
       <h2>Why we process it</h2>
       <ul>
         <li>
-          <strong>To run vents for you:</strong> account, profile, friends, events and joins. Legal
+          <strong>To run vents for you:</strong> account, profile, friends, events, joins and chats. Legal
           basis: our contract with you (Art. 6(1)(b) GDPR).
         </li>
         <li>
@@ -167,12 +195,12 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
       <h2>How long we keep it</h2>
       <p>
         We keep your data until you delete it or your account. Past events disappear from the feed,
-        but stay stored until you delete them or your account.
+        but stay stored until you delete them or your account. Chat messages are deleted the night after
+        the event.
       </p>
       <p>
-        Deleting your account in the app deletes your login, profile, photo, events, all your pictures
-        including refused ones, friendships, joins, your reports, feedback and push tokens right away.
-        If somebody reported you or one of your events, the reason stays without a link to you or the
+        Deleting your account in the app deletes your login, profile, photo, events, all your pictures including refused ones, friendships, joins, chat messages, your reports, feedback and push tokens right away.
+        If somebody reported you, one of your events or one of your messages, the reason stays without a link to you or the
         event.
       </p>
       <p>What stays longer:</p>
@@ -185,6 +213,7 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
           <strong>Copies about reported child abuse:</strong> until the case is closed and we no longer
           need them for authorities or legal claims.
         </li>
+        <li><strong>Copies of messages reported for other reasons:</strong> 30 days.</li>
         <li>
           <strong>List of our decisions:</strong> user ID, action, reason and time, to be able to
           explain them later.
@@ -195,7 +224,7 @@ import { CONTACT_EMAIL, OPERATOR } from "../config";
         Email us if you want it deleted.
       </p>
       <p>
-        We do not make backups of the database. Server logs at our providers are deleted after a
+        Before larger updates we make a backup of the database, so nothing gets lost. It is stored encrypted and deleted after 30 days at the latest. Server logs at our providers are deleted after a
         limited time.
       </p>
     </section>
