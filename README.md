@@ -31,3 +31,5 @@ Set `APP_STORE_URL` in `src/config.ts`. While it is empty, the homepage shows â€
 ## Invite links
 
 `/i/<code>` is rewritten to the invite page. The browser address stays `/i/<code>`.
+
+With the app installed, iOS opens the invite in the app (`public/.well-known/apple-app-site-association`). Otherwise the page shows the App Store badge, and below it a link that opens the invite with `vents://` for browsers inside other apps, which often ignore universal links.
